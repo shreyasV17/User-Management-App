@@ -1,0 +1,131 @@
+<!-- Header Row -->
+<div class="list-header">
+    <div class="header-title">
+        <h2>Users</h2>
+        <span class="user-count text-muted" *ngIf="!isLoading">
+        {{ dataSource.filteredData.length }} record(s)
+        </span>
+    </div>
+
+    <div class="header-actions">
+        <!-- Search -->
+        <mat-form-field appearance="outline" class="search-field">
+        <mat-label>Search</mat-label>
+        <input matInput [formControl]="searchControl" placeholder="Name, email, department...">
+        <mat-icon matPrefix>search</mat-icon>
+        <button mat-icon-button matSuffix *ngIf="searchControl.value" (click)="searchControl.setValue('')">
+            <mat-icon>close</mat-icon>
+        </button>
+        </mat-form-field>
+
+        <!-- Filter Button -->
+        <button mat-stroked-button (click)="openFilterPopup()" class="filter-btn">
+        <mat-icon>filter_list</mat-icon>
+        Filters
+        <span class="filter-badge" *ngIf="activeFilterCount > 0">{{ activeFilterCount }}</span>
+        </button>
+
+        <!-- Add User -->
+        <button mat-raised-button color="primary" routerLink="/users/add">
+        <mat-icon>add</mat-icon>
+        Add User
+        </button>
+    </div>
+    </div>
+
+    <!-- Active Filter Chips -->
+    <div class="active-filters" *ngIf="activeFilterChips.length > 0">
+    <mat-chip *ngFor="let chip of activeFilterChips" (removed)="removeFilter(chip.key)" class="filter-chip">
+        <strong>{{ chip.label }}:</strong>&nbsp;{{ chip.value }}
+        <button matChipRemove>
+        <mat-icon>cancel</mat-icon>
+        </button>
+    </mat-chip>
+    <button mat-button color="warn" (click)="clearAllFilters()" class="clear-all-btn">
+        Clear All
+    </button>
+    </div>
+
+    <!-- Error State -->
+    <div class="error-banner" *ngIf="errorMessage">
+    <mat-icon>error_outline</mat-icon>
+    <span>{{ errorMessage }}</span>
+    <button mat-button (click)="loadUsers()">Retry</button>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-wrapper" *ngIf="isLoading">
+    <mat-spinner diameter="48"></mat-spinner>
+    <p class="text-muted">Loading users...</p>
+    </div>
+
+    <!-- Table -->
+    <div class="table-responsive" *ngIf="!isLoading && !errorMessage">
+    <mat-card>
+        <table mat-table [dataSource]="dataSource" matSort>
+
+        <!-- ID Column -->
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>#</th>
+            <td mat-cell *matCellDef="let user">{{ user.id }}</td>
+        </ng-container>
+
+        <!-- First Name Column -->
+        <ng-container matColumnDef="firstName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>First Name</th>
+            <td mat-cell *matCellDef="let user">{{ user.firstName }}</td>
+        </ng-container>
+
+        <!-- Last Name Column -->
+        <ng-container matColumnDef="lastName">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Last Name</th>
+            <td mat-cell *matCellDef="let user">{{ user.lastName }}</td>
+        </ng-container>
+
+        <!-- Email Column -->
+        <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th>
+            <td mat-cell *matCellDef="let user">
+            <a [href]="'mailto:' + user.email" class="email-link">{{ user.email }}</a>
+            </td>
+        </ng-container>
+
+        <!-- Department Column -->
+        <ng-container matColumnDef="department">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th>
+            <td mat-cell *matCellDef="let user">
+            <span class="dept-badge">{{ user.department }}</span>
+            </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef>Actions</th>
+            <td mat-cell *matCellDef="let user">
+            <button mat-icon-button color="primary" matTooltip="Edit User" (click)="editUser(user.id)">
+                <mat-icon>edit</mat-icon>
+            </button>
+            <button mat-icon-button color="warn" matTooltip="Delete User" (click)="confirmDelete(user)">
+                <mat-icon>delete</mat-icon>
+            </button>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <!-- Empty State -->
+        <tr class="mat-row" *matNoDataRow>
+            <td class="mat-cell empty-state" [attr.colspan]="displayedColumns.length">
+            <mat-icon>search_off</mat-icon>
+            <p>No users match your current filters.</p>
+            <button mat-button color="primary" (click)="clearAllFilters()">Clear Filters</button>
+            </td>
+        </tr>
+
+        </table>
+
+        <mat-paginator [pageSizeOptions]="pageSizeOptions" [pageSize]="10" showFirstLastButtons>
+        </mat-paginator>
+    </mat-card>
+</div>

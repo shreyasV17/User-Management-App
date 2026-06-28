@@ -1,0 +1,117 @@
+<div class="form-page">
+
+    <!-- Page Header -->
+    <div class="form-page-header">
+        <button mat-icon-button (click)="onCancel()" matTooltip="Back to Users">
+        <mat-icon>arrow_back</mat-icon>
+        </button>
+        <div>
+        <h2>{{ isEditMode ? 'Edit User' : 'Add New User' }}</h2>
+        <p class="text-muted">{{ isEditMode ? 'Update the details below.' : 'Fill in the details to create a new user.' }}</p>
+        </div>
+    </div>
+
+    <!-- Loading State -->
+    <div class="loading-wrapper" *ngIf="isLoading">
+        <mat-spinner diameter="40"></mat-spinner>
+        <p class="text-muted">Loading user data...</p>
+    </div>
+
+    <!-- Error Banner -->
+    <div class="error-banner" *ngIf="errorMessage">
+        <mat-icon>error_outline</mat-icon>
+        <span>{{ errorMessage }}</span>
+    </div>
+
+    <!-- Form Card -->
+    <mat-card *ngIf="!isLoading" class="form-card">
+        <form [formGroup]="userForm" (ngSubmit)="onSubmit()" novalidate>
+
+        <!-- Section: Basic Info -->
+        <div class="form-section">
+            <h3 class="section-title">
+            <mat-icon>person</mat-icon> Basic Information
+            </h3>
+
+            <div class="form-row">
+            <!-- First Name -->
+            <mat-form-field appearance="outline">
+                <mat-label>First Name</mat-label>
+                <input matInput formControlName="firstName" placeholder="John">
+                <mat-error>{{ getError('firstName') }}</mat-error>
+            </mat-form-field>
+
+            <!-- Last Name -->
+            <mat-form-field appearance="outline">
+                <mat-label>Last Name</mat-label>
+                <input matInput formControlName="lastName" placeholder="Doe">
+                <mat-error>{{ getError('lastName') }}</mat-error>
+            </mat-form-field>
+            </div>
+
+            <!-- Email -->
+            <mat-form-field appearance="outline">
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="email" type="email" placeholder="john.doe@example.com">
+            <mat-icon matPrefix>email</mat-icon>
+            <mat-error>{{ getError('email') }}</mat-error>
+            </mat-form-field>
+
+            <!-- Department -->
+            <mat-form-field appearance="outline">
+            <mat-label>Department</mat-label>
+            <input matInput formControlName="department" placeholder="e.g. Engineering">
+            <mat-icon matPrefix>business</mat-icon>
+            <mat-error>{{ getError('department') }}</mat-error>
+            </mat-form-field>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <!-- Section: Contact -->
+        <div class="form-section">
+            <h3 class="section-title">
+            <mat-icon>contact_phone</mat-icon> Contact <span class="optional-label">(Optional)</span>
+            </h3>
+
+            <div class="form-row">
+            <!-- Phone -->
+            <mat-form-field appearance="outline">
+                <mat-label>Phone</mat-label>
+                <input matInput formControlName="phone" placeholder="+1 555 000 0000">
+                <mat-icon matPrefix>phone</mat-icon>
+                <mat-error>{{ getError('phone') }}</mat-error>
+            </mat-form-field>
+
+            <!-- Website -->
+            <mat-form-field appearance="outline">
+                <mat-label>Website</mat-label>
+                <input matInput formControlName="website" placeholder="https://example.com">
+                <mat-icon matPrefix>language</mat-icon>
+                <mat-error>{{ getError('website') }}</mat-error>
+            </mat-form-field>
+            </div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <!-- Form Actions -->
+        <div class="form-actions">
+            <button mat-stroked-button type="button" (click)="onCancel()" [disabled]="isSaving">
+            Cancel
+            </button>
+            <button
+            mat-raised-button
+            color="primary"
+            type="submit"
+            [disabled]="isSaving">
+            <mat-spinner *ngIf="isSaving" diameter="18" class="btn-spinner"></mat-spinner>
+            <mat-icon *ngIf="!isSaving">{{ isEditMode ? 'save' : 'add' }}</mat-icon>
+            {{ isSaving ? 'Saving...' : (isEditMode ? 'Save Changes' : 'Add User') }}
+            </button>
+        </div>
+
+        </form>
+    </mat-card>
+
+</div>

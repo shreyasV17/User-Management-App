@@ -1,0 +1,82 @@
+<div class="filter-dialog">
+
+    <!-- Header -->
+    <div class="dialog-header">
+        <div class="dialog-title">
+        <mat-icon>filter_list</mat-icon>
+        <h2>Filter Users</h2>
+        </div>
+        <button mat-icon-button (click)="cancel()" matTooltip="Close">
+        <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Form -->
+    <div class="dialog-body" [formGroup]="filterForm">
+
+        <mat-form-field appearance="outline">
+        <mat-label>First Name</mat-label>
+        <input matInput formControlName="firstName" placeholder="e.g. John">
+        <mat-icon matPrefix>person</mat-icon>
+        <button mat-icon-button matSuffix
+            *ngIf="filterForm.get('firstName')?.value"
+            (click)="filterForm.get('firstName')?.setValue('')">
+            <mat-icon>close</mat-icon>
+        </button>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+        <mat-label>Last Name</mat-label>
+        <input matInput formControlName="lastName" placeholder="e.g. Doe">
+        <mat-icon matPrefix>person_outline</mat-icon>
+        <button mat-icon-button matSuffix
+            *ngIf="filterForm.get('lastName')?.value"
+            (click)="filterForm.get('lastName')?.setValue('')">
+            <mat-icon>close</mat-icon>
+        </button>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput formControlName="email" placeholder="e.g. john@example.com">
+        <mat-icon matPrefix>email</mat-icon>
+        <button mat-icon-button matSuffix
+            *ngIf="filterForm.get('email')?.value"
+            (click)="filterForm.get('email')?.setValue('')">
+            <mat-icon>close</mat-icon>
+        </button>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+        <mat-label>Department</mat-label>
+        <input matInput formControlName="department" placeholder="e.g. Engineering">
+        <mat-icon matPrefix>business</mat-icon>
+        <button mat-icon-button matSuffix
+            *ngIf="filterForm.get('department')?.value"
+            (click)="filterForm.get('department')?.setValue('')">
+            <mat-icon>close</mat-icon>
+        </button>
+        </mat-form-field>
+
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Actions -->
+    <div class="dialog-actions">
+        <button mat-button (click)="reset()" [disabled]="!hasValues" color="warn">
+        <mat-icon>clear_all</mat-icon>
+        Reset
+        </button>
+        <div class="action-right">
+        <button mat-stroked-button (click)="cancel()">Cancel</button>
+        <button mat-raised-button color="primary" (click)="apply()">
+            <mat-icon>check</mat-icon>
+            Apply Filters
+        </button>
+        </div>
+    </div>
+
+</div>

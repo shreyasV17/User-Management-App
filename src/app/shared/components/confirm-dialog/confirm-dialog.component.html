@@ -1,0 +1,41 @@
+<div class="confirm-dialog">
+
+    <!-- Header -->
+    <div class="dialog-header">
+        <div class="dialog-title">
+        <div class="warning-icon">
+            <mat-icon>warning_amber</mat-icon>
+        </div>
+        <h2>{{ data.title }}</h2>
+        </div>
+        <button mat-icon-button (click)="cancel()" matTooltip="Close">
+        <mat-icon>close</mat-icon>
+        </button>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Body -->
+    <div class="dialog-body">
+        <p>{{ data.message }}</p>
+        <p class="warning-note">
+        <mat-icon>info_outline</mat-icon>
+        This action cannot be undone.
+        </p>
+    </div>
+
+    <mat-divider></mat-divider>
+
+    <!-- Actions -->
+    <div class="dialog-actions">
+        <button mat-stroked-button (click)="cancel()">
+        <mat-icon>close</mat-icon>
+        {{ cancelLabel }}
+        </button>
+        <button mat-raised-button [color]="confirmColor" (click)="confirm()">
+        <mat-icon>delete_forever</mat-icon>
+        {{ confirmLabel }}
+        </button>
+    </div>
+
+</div>
